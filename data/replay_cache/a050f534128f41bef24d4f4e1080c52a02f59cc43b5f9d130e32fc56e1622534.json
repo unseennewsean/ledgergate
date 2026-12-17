@@ -1,0 +1,19 @@
+{
+  "key": "a050f534128f41bef24d4f4e1080c52a02f59cc43b5f9d130e32fc56e1622534",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:24+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "c8144d055a604cf5a33710a363a4fbdf9ca93484ac515861b0f8b8f4c53bc5c0"
+  },
+  "live_latency_ms": 5352.3,
+  "response_raw": "{\"summary_th\": \"วางบิล 100 BAG แต่รับของจริงตาม {GR_NO} เพียง 80 BAG เกิน 20 BAG; ยอดตามของที่รับจริง 10,800.00 บาท จากที่วางบิล 13,500.00 บาท ควรขอใบรับของใหม่เพื่อปรับปรุงข้อมูล\", \"urgency\": \"high\", \"recommended_action\": \"REQUEST_GR\"}",
+  "response": {
+    "summary_th": "วางบิล 100 BAG แต่รับของจริงตาม {GR_NO} เพียง 80 BAG เกิน 20 BAG; ยอดตามของที่รับจริง 10,800.00 บาท จากที่วางบิล 13,500.00 บาท ควรขอใบรับของใหม่เพื่อปรับปรุงข้อมูล",
+    "urgency": "high",
+    "recommended_action": "REQUEST_GR"
+  }
+}

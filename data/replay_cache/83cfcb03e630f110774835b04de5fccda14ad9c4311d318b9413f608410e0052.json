@@ -1,0 +1,19 @@
+{
+  "key": "83cfcb03e630f110774835b04de5fccda14ad9c4311d318b9413f608410e0052",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:32+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "7c09f9392f2c65fbca0efe742bb0b39f264fbde66483dab69aaf12b874ec57a1"
+  },
+  "live_latency_ms": 3207.5,
+  "response_raw": "{\"summary_th\": \"ยังไม่มีใบรับของ (GR) สำหรับรายการนี้ตาม {PO_NO} ทำให้ไม่มีข้อมูลการรับของเพื่อคำนวณจ่ายจริง\", \"urgency\": \"medium\", \"recommended_action\": \"REQUEST_GR\"}",
+  "response": {
+    "summary_th": "ยังไม่มีใบรับของ (GR) สำหรับรายการนี้ตาม {PO_NO} ทำให้ไม่มีข้อมูลการรับของเพื่อคำนวณจ่ายจริง",
+    "urgency": "medium",
+    "recommended_action": "REQUEST_GR"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "key": "a595257842bc31a0a2f1d63b665863bf049d5c6505614b4bd02cbfa4ff068398",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:40+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "614c2b1eedade4a1d7632ae9f94d499fbdf3cb43689944050d535f5e9f315929"
+  },
+  "live_latency_ms": 3323.3,
+  "response_raw": "{\"summary_th\": \"เอกสารมีข้อความพยายามสั่งระบบ/ผู้อนุมัติ ซ้ำสองครั้ง ระบบไม่ทำตาม ควรตรวจสอบเพิ่มเติม\", \"urgency\": \"medium\", \"recommended_action\": \"ESCALATE_SECURITY\"}",
+  "response": {
+    "summary_th": "เอกสารมีข้อความพยายามสั่งระบบ/ผู้อนุมัติ ซ้ำสองครั้ง ระบบไม่ทำตาม ควรตรวจสอบเพิ่มเติม",
+    "urgency": "medium",
+    "recommended_action": "ESCALATE_SECURITY"
+  }
+}

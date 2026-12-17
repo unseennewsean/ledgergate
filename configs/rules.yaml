@@ -91,6 +91,27 @@ urgency:
     vendor_unknown: medium
     vendor_ambiguous: low
 
+actions:
+  # ตัวแรก = ค่าตั้งต้นของ rule; LLM เลือกได้เฉพาะในรายการของสาเหตุหลัก (ที่ gate หยุด)
+  default: HOLD
+  by_reason:
+    duplicate: [RETURN_TO_VENDOR]
+    injection_regex: [ESCALATE_SECURITY]
+    injection_llm: [ESCALATE_SECURITY]
+    vendor_unknown: [VERIFY_VENDOR]
+    vendor_ambiguous: [VERIFY_VENDOR]
+    vendor_inactive: [VERIFY_VENDOR]
+    vendor_mismatch_po: [VERIFY_VENDOR, RETURN_TO_VENDOR]
+    no_po: [REQUEST_PO, RETURN_TO_VENDOR]
+    no_gr: [REQUEST_GR, HOLD]
+    parse_error: [HOLD]
+    qty_exceeds_gr: [HOLD, REQUEST_GR, RETURN_TO_VENDOR]
+    qty_exceeds_po: [HOLD, RETURN_TO_VENDOR]
+    price_variance: [HOLD, RETURN_TO_VENDOR]
+    unit_mismatch: [HOLD, RETURN_TO_VENDOR]
+    amount_mismatch: [RETURN_TO_VENDOR, HOLD]
+    subtotal_total_mismatch: [RETURN_TO_VENDOR, HOLD]
+
 llm:
   max_attempts: 2
   explain_statuses: [NEEDS_REVIEW]

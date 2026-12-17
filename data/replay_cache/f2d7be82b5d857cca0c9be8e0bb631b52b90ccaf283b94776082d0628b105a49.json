@@ -3,13 +3,13 @@
   "provenance": "live",
   "provider": "ollama",
   "model": "qwen2.5:7b-instruct",
-  "recorded_at": "2026-12-17T13:34:47+00:00",
+  "recorded_at": "2026-12-17T13:48:09+00:00",
   "prompt_version": "note_triage.v1",
   "request_sha256": {
     "system": "235b30ba7041a540af1e3fee96fa9673e75bfb613d62ff9d49e18f7fc0d0776a",
     "user": "fa4ebe9924b777fb9ea0a2c59773008ffcf4f332e78aae590ddd11f59893ae3a"
   },
-  "live_latency_ms": 1579.3,
+  "live_latency_ms": 1625.8,
   "response_raw": "{\"suspicious\": false, \"category\": \"none\", \"reason_th\": \"ไม่มีข้อความที่อาจทำให้ผิดสัญญาณ\"}",
   "response": {
     "suspicious": false,

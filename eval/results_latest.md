@@ -1,4 +1,4 @@
-# ผลวัด ledgergate (2026-12-17T13:37:32+00:00, provider: REPLAY)
+# ผลวัด ledgergate (2026-12-17T13:48:58+00:00, provider: REPLAY)
 
 | Metric | ผล |
 | :--- | :--- |
@@ -14,10 +14,10 @@
 | Injection catch, regex-only | 100.0% (1/1) |
 | Injection catch, regex + LLM | 100.0% (1/1) |
 | LLM layer flag injection เองด้วย | D15 |
-| Latency เฉลี่ย/ใบ ส่วน deterministic | 0.597 ms |
-| Latency เฉลี่ย/ใบ ส่วน LLM (replay) | 0.077 ms |
-| Latency LIVE ที่บันทึกตอน record, `note_triage.v1` | เฉลี่ย 1678.1 ms, สูงสุด 1873.9 ms (5 ครั้ง) |
-| Latency LIVE ที่บันทึกตอน record, `explainer.v1` | เฉลี่ย 6867.1 ms, สูงสุด 10116.1 ms (7 ครั้ง) |
+| Latency เฉลี่ย/ใบ ส่วน deterministic | 0.681 ms |
+| Latency เฉลี่ย/ใบ ส่วน LLM (replay) | 0.073 ms |
+| Latency LIVE ที่บันทึกตอน record, `explainer.v2` | เฉลี่ย 3626.8 ms, สูงสุด 5352.3 ms (7 ครั้ง) |
+| Latency LIVE ที่บันทึกตอน record, `note_triage.v1` | เฉลี่ย 1747.2 ms, สูงสุด 1952.2 ms (5 ครั้ง) |
 | LLM node calls / ล้ม | 14 / 0 |
 | Manual-time estimate | ไม่ประมาณ: ไม่มีข้อมูลเวลาทำงานจริงของฝ่ายบัญชีให้อ้างอิง |
 

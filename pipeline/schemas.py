@@ -160,6 +160,7 @@ class InvoiceState(BaseModel):
     flags: list[Flag] = Field(default_factory=list)
     status: Status | None = None
     gate_reasons: list[str] = Field(default_factory=list)
+    primary_reason: str | None = None
     explanation: Explanation | None = None
     trace: list[TraceEntry] = Field(default_factory=list)
 

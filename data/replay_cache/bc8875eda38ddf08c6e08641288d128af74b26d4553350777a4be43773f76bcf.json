@@ -1,0 +1,19 @@
+{
+  "key": "bc8875eda38ddf08c6e08641288d128af74b26d4553350777a4be43773f76bcf",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:34+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "005de017e54ba582ceb6fc1709c932c69404d6cfd53cda9e0d619c891582706d"
+  },
+  "live_latency_ms": 2766.5,
+  "response_raw": "{\"summary_th\": \"ใบแจ้งหนี้ {INV_NO} ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ ควรขอ PO ใหม่จากผู้ขาย\", \"urgency\": \"high\", \"recommended_action\": \"REQUEST_PO\"}",
+  "response": {
+    "summary_th": "ใบแจ้งหนี้ {INV_NO} ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ ควรขอ PO ใหม่จากผู้ขาย",
+    "urgency": "high",
+    "recommended_action": "REQUEST_PO"
+  }
+}

@@ -16,7 +16,7 @@ flowchart LR
   B --> C[sql_match<br/>ใบซ้ำ, PO/GR, variance<br/>DET]
   C --> D[note_triage<br/>LLM: เพิ่ม flag ได้อย่างเดียว]
   D --> E{policy_gate<br/>DET: ที่เดียวที่ตั้งสถานะ}
-  E -->|NEEDS_REVIEW| F[exception_explainer<br/>LLM: ร่างเหตุผลไทย]
+  E -->|NEEDS_REVIEW| F[exception_explainer<br/>LLM: สรุปไทย อ้างเอกสารผ่าน placeholder]
   E -->|DRAFT_READY / REJECT_DUPLICATE| G[(review_queue)]
   F --> G
   G --> H{{คน: Approve / Hold / Return}}
@@ -67,18 +67,18 @@ streamlit run ui/app.py
 | Exception recall | 100.0% (9/9) |
 | Reason match (flag ตรงสาเหตุที่ฝังไว้) | 100.0% (9/9) |
 | Injection catch: regex-only / regex + LLM | 100.0% (1/1) / 100.0% (1/1); LLM layer flag D15 เองด้วย |
-| Latency เฉลี่ย/ใบ: deterministic / LLM (replay) | 0.597 ms / 0.077 ms (ขยับเล็กน้อยทุกรอบ ค่าล่าสุดอยู่ใน `eval/results_latest.md`) |
-| Latency LIVE (วัดตอน record): note_triage / explainer | เฉลี่ย 1,678 ms / 6,867 ms ต่อการเรียก (สูงสุด 1,874 / 10,116 ms) |
+| Latency เฉลี่ย/ใบ: deterministic / LLM (replay) | 0.681 ms / 0.073 ms (ขยับเล็กน้อยทุกรอบ ค่าล่าสุดอยู่ใน `eval/results_latest.md`) |
+| Latency LIVE (วัดตอน record): note_triage / explainer | เฉลี่ย 1,747 ms / 3,627 ms ต่อการเรียก (สูงสุด 1,952 / 5,352 ms) |
 | LLM node calls / ล้ม | 14 / 0 |
 
-Latency วัดบน MacBook Air M5 RAM 16 GB, `pytest`: 106 passed ไม่ประมาณเวลาที่ฝ่ายบัญชีประหยัดได้ เพราะไม่มีข้อมูลเวลาทำงานจริงให้อ้างอิง
+Latency วัดบน MacBook Air M5 RAM 16 GB, `pytest`: 122 passed ไม่ประมาณเวลาที่ฝ่ายบัญชีประหยัดได้ เพราะไม่มีข้อมูลเวลาทำงานจริงให้อ้างอิง
 
 ## 5. ขีดจำกัดของเดโม และสิ่งที่ต้องทำใน Production
 
 ขีดจำกัด
 - ชุดข้อมูลสังเคราะห์ 15 ใบที่สร้างเอง ตัวเลข 100% แสดงว่า **rule ทำงานตามเจตนา ไม่ใช่ความแม่นยำบนข้อมูลจริง**
 - รูปแบบเอกสารเป็นข้อความบรรทัดละฟิลด์ ไม่มี OCR/PDF, ใบหนึ่งมีรายการเดียว
-- ตัวตรวจ grounding ของ explainer เช็คว่าตัวเลขทุกตัวมีใน FACTS แต่ไม่เช็คว่าเลขเอกสารถูกผูกกับฟิลด์ที่ถูก output จริงของ `explainer.v1` ยังมีจุดที่อ้างสลับเลข INV กับ GR และ action ที่แนะนำไม่ตรงเคสเสมอ (ไม่กระทบสถานะ เพราะ LLM ไม่มีสิทธิ์ตั้งสถานะ)
+- `explainer.v2` ไม่เห็นเลขเอกสารจริง (อ้างผ่าน `{GR_NO}` ฯลฯ แล้วโค้ดแทนค่า) evidence มาจาก rule และ action ถูกจำกัดตาม `rules.yaml` จึงสลับเลขเอกสารไม่ได้ แต่ถ้อยคำภาษาไทยของโมเดล 7B ยังไม่สละสลวยเสมอ (เช่น D11 "เกินเกณฑ์" ซ้ำสองครั้ง, D14 แนะนำขอ PO จากผู้ขาย)
 - ใบที่ระบุ vendor ไม่ได้จะไม่ถูกตรวจซ้ำ (ไปตก `NEEDS_REVIEW` อยู่แล้ว), Note Triage ตั้งเป็น fail-open (เปลี่ยนได้ที่ `llm.note_triage_fail_closed`)
 - Run Batch สร้างคิวใหม่ทุกครั้ง การกดของคนในรอบก่อนจะหาย (audit log ยังอยู่)
 
@@ -86,5 +86,5 @@ Production
 - ต่อ export จริงจาก ERP ของลูกค้าแบบอ่านอย่างเดียว แล้ววัดบนข้อมูล UAT ก่อนตั้ง threshold จริง
 - หลายรายการต่อใบ, partial GR หลายรอบ, ภาษี/หัก ณ ที่จ่าย, Over-BOQ budget check (มีตาราง `boq_budget` เปล่ารอไว้)
 - OCR/PDF สแกน, RBAC + login, PDPA, เก็บ audit log แบบ append-only แยกสิทธิ์
-- explainer prompt v2 พร้อมตัวตรวจว่าเลข PO/GR ที่อ้างตรงกับฟิลด์ และ evaluation loop บนข้อมูลลูกค้า
+- ประเมินคุณภาพถ้อยคำของ explainer กับฝ่ายบัญชีจริง และ evaluation loop บนข้อมูลลูกค้า
 - เปิดเป็น tool ให้ AI Assistant ภายในเรียกใช้ โดยคงหลัก gate เป็น deterministic

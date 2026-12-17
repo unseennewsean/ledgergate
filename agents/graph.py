@@ -123,7 +123,7 @@ class InvoiceGraph:
         while current != END:
             spec = self.nodes[current]
             before_flags = [f.model_copy() for f in state.flags]
-            before_status = state.status
+            before_status = (state.status, state.primary_reason)
             node_input = spec.input_of(state)
             t0 = time.perf_counter()
             out = spec.fn(state)
@@ -152,10 +152,12 @@ class InvoiceGraph:
         return state
 
     @staticmethod
-    def _enforce(spec: NodeSpec, before_flags: list[Flag], before_status: str | None, s: InvoiceState) -> None:
+    def _enforce(
+        spec: NodeSpec, before_flags: list[Flag], before_status: tuple[str | None, str | None], s: InvoiceState
+    ) -> None:
         if s.flags[: len(before_flags)] != before_flags:
             raise PolicyViolation(f"{spec.name} ลบหรือแก้ flag เดิม")
-        if spec.name != "policy_gate" and s.status != before_status:
+        if spec.name != "policy_gate" and (s.status, s.primary_reason) != before_status:
             raise PolicyViolation(f"{spec.name} พยายามเปลี่ยน status (ทำได้เฉพาะ policy_gate)")
         if spec.kind == "LLM" and any(f.source != "LLM" for f in s.flags[len(before_flags) :]):
             raise PolicyViolation(f"{spec.name} เป็น node LLM แต่เพิ่ม flag ที่ไม่ใช่ source=LLM")
@@ -247,18 +249,26 @@ class InvoiceGraph:
         d = decide(s.flag_codes(), self.rules)
         s.status = d.status
         s.gate_reasons = d.reasons
+        s.primary_reason = d.rule_triggered.split(":", 1)[1] if ":" in d.rule_triggered else None
         return NodeOutput(rule_triggered=d.rule_triggered, output=d.model_dump(), note=d.status)
 
     def exception_explainer(self, s: InvoiceState) -> NodeOutput:
-        exp, out, facts = explain(self.provider, s, self.rules)
+        exp, out, facts, checks = explain(self.provider, s, self.rules)
         s.explanation = exp
         mode: Mode = out.mode or provider_mode(self.provider)
         rule = "llm_ok" if out.ok else failure_rule(out)
         return NodeOutput(
             rule_triggered=rule,
-            output={"facts_sent": facts, "attempts": out.attempts, "error": out.error, "explanation": exp.model_dump()},
+            output={
+                "facts_sent": facts,
+                "attempts": out.attempts,
+                "error": out.error,
+                "checks": checks,
+                "explanation": exp.model_dump(),
+            },
             mode=mode,
             note=f"{exp.source} urgency={exp.urgency} action={exp.recommended_action}"
+            + (" (rule แทน action ที่ LLM เสนอ)" if checks.get("action_overridden") else "")
             + ("" if out.ok else f" (fallback template: {out.error})"),
         )
 

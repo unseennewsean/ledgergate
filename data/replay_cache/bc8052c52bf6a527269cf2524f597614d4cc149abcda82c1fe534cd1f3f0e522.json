@@ -1,0 +1,19 @@
+{
+  "key": "bc8052c52bf6a527269cf2524f597614d4cc149abcda82c1fe534cd1f3f0e522",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:13+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "081e47dc2dc198223f5d564ecf79e0b1aadac482b1276ce24316464240724c25"
+  },
+  "live_latency_ms": 4140.0,
+  "response_raw": "{\"summary_th\": \"ชื่อผู้ขาย 'บริษัท ไทยสตีล จำกัด' ใกล้เคียงหลายราย ควรตรวจสอบและยืนยันผู้ขายให้ถูกต้อง\", \"urgency\": \"medium\", \"recommended_action\": \"VERIFY_VENDOR\"}",
+  "response": {
+    "summary_th": "ชื่อผู้ขาย 'บริษัท ไทยสตีล จำกัด' ใกล้เคียงหลายราย ควรตรวจสอบและยืนยันผู้ขายให้ถูกต้อง",
+    "urgency": "medium",
+    "recommended_action": "VERIFY_VENDOR"
+  }
+}

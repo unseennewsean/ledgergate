@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:37:32+00:00",
+  "generated_at": "2026-12-17T13:48:58+00:00",
   "mode": "replay",
   "provider": "REPLAY",
   "dataset": {
@@ -157,33 +157,33 @@
   },
   "latency_ms": {
     "per_doc_avg_ms": {
-      "deterministic": 0.597,
-      "llm": 0.077,
-      "total": 0.673
+      "deterministic": 0.681,
+      "llm": 0.073,
+      "total": 0.754
     },
     "per_node_call_avg_ms": {
       "DET": {
         "calls": 83,
-        "avg_ms": 0.108
+        "avg_ms": 0.123
       },
       "LLM_REPLAY": {
         "calls": 14,
-        "avg_ms": 0.082
+        "avg_ms": 0.079
       }
     },
     "llm_node_calls": 14,
     "llm_failed": 0
   },
   "live_latency_recorded_in_cache_ms": {
+    "explainer.v2": {
+      "entries": 7,
+      "avg_ms": 3626.8,
+      "max_ms": 5352.3
+    },
     "note_triage.v1": {
       "entries": 5,
-      "avg_ms": 1678.1,
-      "max_ms": 1873.9
-    },
-    "explainer.v1": {
-      "entries": 7,
-      "avg_ms": 6867.1,
-      "max_ms": 10116.1
+      "avg_ms": 1747.2,
+      "max_ms": 1952.2
     }
   },
   "explanation_sources": {

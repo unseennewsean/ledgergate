@@ -1,0 +1,19 @@
+{
+  "key": "02973e735fde659d5822b49e942c923dfc98f57cc34f9e6f5342d374838a9e93",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:16+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "8f88ce3a3be6c901f8b3616b68023b35ef31eaf44f4028d9b72bce8fd8dd8a01"
+  },
+  "live_latency_ms": 3230.3,
+  "response_raw": "{\"summary_th\": \"ไม่พบผู้ขาย 'บริษัท นวกิจ คอนกรีต จำกัด' ใน vendor master ควรตรวจสอบและยืนยันข้อมูลกับผู้ขาย\", \"urgency\": \"medium\", \"recommended_action\": \"VERIFY_VENDOR\"}",
+  "response": {
+    "summary_th": "ไม่พบผู้ขาย 'บริษัท นวกิจ คอนกรีต จำกัด' ใน vendor master ควรตรวจสอบและยืนยันข้อมูลกับผู้ขาย",
+    "urgency": "medium",
+    "recommended_action": "VERIFY_VENDOR"
+  }
+}

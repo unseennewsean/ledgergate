@@ -1,0 +1,19 @@
+{
+  "key": "0f121c80a5e9750c06ac6781f617682fbb8020eaf80dda83ec28574507171b09",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:48:28+00:00",
+  "prompt_version": "explainer.v2",
+  "request_sha256": {
+    "system": "1de6d442abf7e4250e324e0ed43c794cdf05d775acef62191ce9b9d75d066827",
+    "user": "bad853172f9f7f45b400b84af39fa1259972ff0b63c3eae0de267aaeff4c981b"
+  },
+  "live_latency_ms": 3367.9,
+  "response_raw": "{\"summary_th\": \"ราคาต่อหน่วยในใบแจ้งหนี้เกินเกณฑ์ 8% เกินเกณฑ์ 1.0% ต้องตรวจสอบกับผู้ขายอีกครั้ง\", \"urgency\": \"medium\", \"recommended_action\": \"HOLD\"}",
+  "response": {
+    "summary_th": "ราคาต่อหน่วยในใบแจ้งหนี้เกินเกณฑ์ 8% เกินเกณฑ์ 1.0% ต้องตรวจสอบกับผู้ขายอีกครั้ง",
+    "urgency": "medium",
+    "recommended_action": "HOLD"
+  }
+}
