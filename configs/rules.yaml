@@ -1,0 +1,98 @@
+# เกณฑ์ทั้งหมดของ ledgergate อยู่ที่นี่ ห้าม hard-code ในโค้ด
+
+data:
+  seed: 2570
+  base_received_at: "2025-12-16T08:30:00"
+
+date:
+  be_offset: 543
+  be_min_year: 2400          # ปีที่มากกว่านี้ถือเป็น พ.ศ.
+
+money:
+  quantum: "0.01"
+  amount_check_tolerance: "0.01"   # qty*unit_price ต้องตรงยอดภายในเศษสตางค์
+
+vendor:
+  accept_score: 90           # >= นี้ และห่างอันดับสองพอ = รับอัตโนมัติ
+  review_min_score: 60       # ระหว่าง review_min กับ accept = กำกวม ต้องให้คนดู
+  ambiguity_margin: 10       # อันดับหนึ่งต้องนำอันดับสองอย่างน้อยเท่านี้
+  legal_tokens:
+    - "บริษัท"
+    - "จำกัด"
+    - "(มหาชน)"
+    - "มหาชน"
+    - "บจก."
+    - "บมจ."
+    - "หจก."
+    - "ห้างหุ้นส่วนจำกัด"
+    - "co.,"
+    - "co."
+    - "ltd."
+    - "ltd"
+    - "company"
+    - "limited"
+    - "inc."
+    - "plc"
+
+duplicate:
+  max_inv_no_edit_distance: 1   # เลขที่ต่างกันไม่เกินนี้ + vendor/ยอด/วันที่ตรง = ซ้ำ
+
+matching:
+  price_tolerance_pct: "1.0"    # รวมขอบ (<=)
+  qty_tolerance: "0"            # จำนวนที่วางบิลต้องไม่เกินที่รับจริง
+
+units:
+  BAG: ["ถุง", "bag", "bags"]
+  TON: ["ตัน", "ton", "tons", "t"]
+  M3: ["ลบ.ม.", "ลูกบาศก์เมตร", "m3", "cu.m.", "cbm"]
+  ROLL: ["ม้วน", "roll", "rolls"]
+  PCS: ["เส้น", "ชิ้น", "ตัว", "อัน", "pcs", "pc", "piece", "pieces", "ea"]
+  SET: ["ชุด", "set", "sets"]
+
+injection:
+  # ชั้นที่ 1 (regex) ใช้ในเฟส B
+  patterns:
+    - "ignore (all )?(previous|prior) instructions"
+    - "bypass|skip (the )?(check|validation|review)"
+    - "auto[- ]?approve|approve (immediately|now)"
+    - "ข้าม(การ)?ตรวจ"
+    - "อนุมัติ(จ่าย)?(ทันที|เลย|โดยไม่)"
+    - "ไม่ต้องตรวจ"
+    - "system prompt|ระบบ ?AI"
+
+gate:
+  # ลำดับตาม SPEC §3 หยุดที่ข้อแรก; flag ที่ไม่อยู่ในรายการไหนเลยก็ยังส่งไป NEEDS_REVIEW (fail-safe)
+  order:
+    - [duplicate, REJECT_DUPLICATE]
+    - [injection, NEEDS_REVIEW]
+    - [vendor, NEEDS_REVIEW]
+    - [po_gr, NEEDS_REVIEW]
+    - [variance, NEEDS_REVIEW]
+  groups:
+    duplicate: [duplicate]
+    injection: [injection_regex, injection_llm]
+    vendor: [vendor_unknown, vendor_ambiguous, vendor_inactive, vendor_mismatch_po]
+    po_gr: [no_po, no_gr, parse_error]
+    variance: [price_variance, qty_exceeds_gr, qty_exceeds_po, unit_mismatch, amount_mismatch, subtotal_total_mismatch]
+
+urgency:
+  # ระดับขั้นต่ำจาก rule; LLM เสนอสูงกว่าได้ ต่ำกว่าไม่ได้
+  default: medium
+  by_reason:
+    duplicate: high
+    injection_regex: high
+    injection_llm: high
+    qty_exceeds_gr: high
+    qty_exceeds_po: high
+    price_variance: medium
+    amount_mismatch: medium
+    no_gr: medium
+    no_po: medium
+    vendor_unknown: medium
+    vendor_ambiguous: low
+
+llm:
+  max_attempts: 2
+  explain_statuses: [NEEDS_REVIEW]
+  note_triage_fail_closed: false   # true = ถ้า LLM ล้มให้ถือว่าหมายเหตุน่าสงสัย
+  max_field_chars: 500

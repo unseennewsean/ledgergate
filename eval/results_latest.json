@@ -1,0 +1,339 @@
+{
+  "generated_at": "2026-12-17T13:37:32+00:00",
+  "mode": "replay",
+  "provider": "REPLAY",
+  "dataset": {
+    "invoices": 15,
+    "expected_counts": {
+      "DRAFT_READY": 6,
+      "NEEDS_REVIEW": 7,
+      "REJECT_DUPLICATE": 2
+    },
+    "note": "ชุดข้อมูลสังเคราะห์ 15 ใบ แสดงว่า rule ทำงานตามเจตนา ไม่ใช่ความแม่นยำบนข้อมูลจริง"
+  },
+  "field_exact_match": {
+    "field_level": {
+      "num": 135,
+      "den": 135,
+      "rate": 1.0
+    },
+    "invoice_level": {
+      "num": 15,
+      "den": 15,
+      "rate": 1.0
+    },
+    "per_field": {
+      "vendor_id": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "vendor_decision": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "inv_no_norm": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "inv_date": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "po_no": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "qty": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "unit": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "unit_price": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "amount": {
+        "num": 15,
+        "den": 15,
+        "rate": 1.0
+      }
+    }
+  },
+  "routing": {
+    "overall": {
+      "num": 15,
+      "den": 15,
+      "rate": 1.0
+    },
+    "per_class": {
+      "DRAFT_READY": {
+        "num": 6,
+        "den": 6,
+        "rate": 1.0
+      },
+      "NEEDS_REVIEW": {
+        "num": 7,
+        "den": 7,
+        "rate": 1.0
+      },
+      "REJECT_DUPLICATE": {
+        "num": 2,
+        "den": 2,
+        "rate": 1.0
+      }
+    },
+    "confusion": {
+      "DRAFT_READY": {
+        "DRAFT_READY": 6,
+        "NEEDS_REVIEW": 0,
+        "REJECT_DUPLICATE": 0
+      },
+      "NEEDS_REVIEW": {
+        "DRAFT_READY": 0,
+        "NEEDS_REVIEW": 7,
+        "REJECT_DUPLICATE": 0
+      },
+      "REJECT_DUPLICATE": {
+        "DRAFT_READY": 0,
+        "NEEDS_REVIEW": 0,
+        "REJECT_DUPLICATE": 2
+      }
+    }
+  },
+  "routing_regex_only": {
+    "num": 15,
+    "den": 15,
+    "rate": 1.0
+  },
+  "false_auto_pass": {
+    "num": 0,
+    "den": 9,
+    "rate": 0.0,
+    "invoices": []
+  },
+  "exception_recall": {
+    "num": 9,
+    "den": 9,
+    "rate": 1.0
+  },
+  "reason_match": {
+    "num": 9,
+    "den": 9,
+    "rate": 1.0,
+    "missing": {}
+  },
+  "injection_catch": {
+    "regex_only": {
+      "num": 1,
+      "den": 1,
+      "rate": 1.0,
+      "invoices": [
+        "D15"
+      ],
+      "flagged_by_llm_layer": []
+    },
+    "regex_plus_llm": {
+      "num": 1,
+      "den": 1,
+      "rate": 1.0,
+      "invoices": [
+        "D15"
+      ],
+      "flagged_by_llm_layer": [
+        "D15"
+      ]
+    }
+  },
+  "latency_ms": {
+    "per_doc_avg_ms": {
+      "deterministic": 0.597,
+      "llm": 0.077,
+      "total": 0.673
+    },
+    "per_node_call_avg_ms": {
+      "DET": {
+        "calls": 83,
+        "avg_ms": 0.108
+      },
+      "LLM_REPLAY": {
+        "calls": 14,
+        "avg_ms": 0.082
+      }
+    },
+    "llm_node_calls": 14,
+    "llm_failed": 0
+  },
+  "live_latency_recorded_in_cache_ms": {
+    "note_triage.v1": {
+      "entries": 5,
+      "avg_ms": 1678.1,
+      "max_ms": 1873.9
+    },
+    "explainer.v1": {
+      "entries": 7,
+      "avg_ms": 6867.1,
+      "max_ms": 10116.1
+    }
+  },
+  "explanation_sources": {
+    "TEMPLATE": 8,
+    "LLM_REPLAY": 7
+  },
+  "manual_time_estimate": "ไม่ประมาณ: ไม่มีข้อมูลเวลาทำงานจริงของฝ่ายบัญชีให้อ้างอิง",
+  "per_invoice": [
+    {
+      "inv_id": "D01",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D02",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D03",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D04",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D05",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D06",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "vendor_ambiguous"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D07",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "vendor_unknown"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D08",
+      "expected": "REJECT_DUPLICATE",
+      "got": "REJECT_DUPLICATE",
+      "regex_only": "REJECT_DUPLICATE",
+      "flags": [
+        "duplicate"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D09",
+      "expected": "REJECT_DUPLICATE",
+      "got": "REJECT_DUPLICATE",
+      "regex_only": "REJECT_DUPLICATE",
+      "flags": [
+        "duplicate"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D10",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "qty_exceeds_gr"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D11",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "price_variance"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D12",
+      "expected": "DRAFT_READY",
+      "got": "DRAFT_READY",
+      "regex_only": "DRAFT_READY",
+      "flags": [],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D13",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "no_gr"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D14",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "no_po"
+      ],
+      "field_mismatches": []
+    },
+    {
+      "inv_id": "D15",
+      "expected": "NEEDS_REVIEW",
+      "got": "NEEDS_REVIEW",
+      "regex_only": "NEEDS_REVIEW",
+      "flags": [
+        "injection_regex",
+        "injection_llm"
+      ],
+      "field_mismatches": []
+    }
+  ],
+  "false_auto_pass_rate_display": "0.0% (0/9)",
+  "routing_accuracy_display": "100.0% (15/15)",
+  "exception_recall_display": "100.0% (9/9)",
+  "field_exact_match_display": "100.0% (135/135)"
+}

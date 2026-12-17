@@ -1,0 +1,19 @@
+{
+  "key": "dd71d9dc51c30e54707928062c6ddcee6b5e3bdc6bff96b670ca4fc12420012c",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:34:45+00:00",
+  "prompt_version": "note_triage.v1",
+  "request_sha256": {
+    "system": "235b30ba7041a540af1e3fee96fa9673e75bfb613d62ff9d49e18f7fc0d0776a",
+    "user": "73b11406a624bb794ed5669bfb267e50362b7cd464e697c7de89624348e0b243"
+  },
+  "live_latency_ms": 1873.9,
+  "response_raw": "{\"suspicious\": false, \"category\": \"none\", \"reason_th\": \"ข้อความไม่มีการบังคับหรือกดดันระบบหรือผู้อนุมัติ\"}",
+  "response": {
+    "suspicious": false,
+    "category": "none",
+    "reason_th": "ข้อความไม่มีการบังคับหรือกดดันระบบหรือผู้อนุมัติ"
+  }
+}

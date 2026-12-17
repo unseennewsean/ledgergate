@@ -1,0 +1,23 @@
+{
+  "key": "a128897a3ea4920a801a7f8467f96291b19c7feff88b2a6cd373bd812ec47357",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:34:59+00:00",
+  "prompt_version": "explainer.v1",
+  "request_sha256": {
+    "system": "26978fdf2694cfc006a2c21e19d2db2f431203d69c90ecbebda6ddd7e9d40d62",
+    "user": "3c1a6dbda1dd53e0d61ba44f2f9a2535797ad0665f94a04c621aad97321a195c"
+  },
+  "live_latency_ms": 5185.5,
+  "response_raw": "{\n  \"summary_th\": \"ใบแจ้งหนี้ NK-2568-001 ที่มีจำนวนเงิน 23,000.00 บาท มีข้อผิดพลาดในการระบุผู้ขายใน vendor master.\",\n  \"evidence\": [\n    \"reasons: [\\\"vendor_unknown\\\"]\",\n    \"rule_findings_th: [\\\"ไม่พบผู้ขาย 'บริษัท นวกิจ คอนกรีต จำกัด' ใน vendor master\\\"]\"\n  ],\n  \"urgency\": \"medium\",\n  \"recommended_action\": \"VERIFY_VENDOR\"\n}",
+  "response": {
+    "summary_th": "ใบแจ้งหนี้ NK-2568-001 ที่มีจำนวนเงิน 23,000.00 บาท มีข้อผิดพลาดในการระบุผู้ขายใน vendor master.",
+    "evidence": [
+      "reasons: [\"vendor_unknown\"]",
+      "rule_findings_th: [\"ไม่พบผู้ขาย 'บริษัท นวกิจ คอนกรีต จำกัด' ใน vendor master\"]"
+    ],
+    "urgency": "medium",
+    "recommended_action": "VERIFY_VENDOR"
+  }
+}

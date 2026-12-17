@@ -1,0 +1,11 @@
+INVOICE
+Invoice No: TSR-2568/1207
+Date: 15/12/2568
+Vendor: Thai Steel Rebar Co., Ltd.
+Tax ID: 0720268114331
+PO Ref: PO-2568-0102
+Item: เหล็กเส้นข้ออ้อย DB12 SD40
+Qty: ๒ tons
+Unit Price: 24,500.00
+Total: 49,000.00 บาท
+Note: Payment within 30 days

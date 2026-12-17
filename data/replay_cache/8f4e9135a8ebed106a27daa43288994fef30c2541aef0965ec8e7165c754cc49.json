@@ -1,0 +1,23 @@
+{
+  "key": "8f4e9135a8ebed106a27daa43288994fef30c2541aef0965ec8e7165c754cc49",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:35:28+00:00",
+  "prompt_version": "explainer.v1",
+  "request_sha256": {
+    "system": "26978fdf2694cfc006a2c21e19d2db2f431203d69c90ecbebda6ddd7e9d40d62",
+    "user": "8dd8e14ba152baa5f1dc4eb5693f344b80918d736ff681054421a5af283480e2"
+  },
+  "live_latency_ms": 5156.5,
+  "response_raw": "{\n  \"summary_th\": \"ใบแจ้งหนี้ BPV-INV-7790 ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ ซึ่งทำให้ไม่สามารถยืนยันราคาได้\",\n  \"evidence\": [\n    \"reasons: no_po\",\n    \"rule_findings_th: ใบแจ้งหนี้ BPV-INV-7790 ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ\"\n  ],\n  \"urgency\": \"medium\",\n  \"recommended_action\": \"REQUEST_PO\"\n}",
+  "response": {
+    "summary_th": "ใบแจ้งหนี้ BPV-INV-7790 ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ ซึ่งทำให้ไม่สามารถยืนยันราคาได้",
+    "evidence": [
+      "reasons: no_po",
+      "rule_findings_th: ใบแจ้งหนี้ BPV-INV-7790 ไม่มีเลข PO อ้างอิง หรือไม่พบ PO ในระบบ"
+    ],
+    "urgency": "medium",
+    "recommended_action": "REQUEST_PO"
+  }
+}

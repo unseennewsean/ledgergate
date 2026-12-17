@@ -1,0 +1,11 @@
+INVOICE
+Invoice No: BPV-INV-7781
+Date: 12 Dec 2025
+Vendor: Bangkok Pipe and Valve Co., Ltd.
+Tax ID: 0969303231514
+PO Ref: PO-2568-0111
+Item: ท่อ PVC 4 นิ้ว ชั้น 8.5
+Qty: 50 pcs
+Unit Price: 345.60
+Total: 17,280.00
+Note: Payment within 30 days

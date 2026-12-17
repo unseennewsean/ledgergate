@@ -1,0 +1,298 @@
+{
+  "source": "hand-authored from SPEC.md §5",
+  "counts": {
+    "DRAFT_READY": 6,
+    "NEEDS_REVIEW": 7,
+    "REJECT_DUPLICATE": 2
+  },
+  "invoices": [
+    {
+      "inv_id": "D01",
+      "dirt": "สะอาด",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V001",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "INV-6812-0041",
+        "inv_date": "2025-12-01",
+        "po_no": "PO-2568-0101",
+        "qty": "200",
+        "unit": "BAG",
+        "unit_price": "135.00",
+        "amount": "27000.00"
+      }
+    },
+    {
+      "inv_id": "D02",
+      "dirt": "วันที่ พ.ศ. 15/12/2568 + เลขไทยในจำนวน",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V002",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "TSR-2568/1207",
+        "inv_date": "2025-12-15",
+        "po_no": "PO-2568-0102",
+        "qty": "2",
+        "unit": "TON",
+        "unit_price": "24500.00",
+        "amount": "49000.00"
+      }
+    },
+    {
+      "inv_id": "D03",
+      "dirt": "ยอด 12500 บาท และ 12,500.00 ปนกัน + วันที่เดือนไทยย่อ",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V003",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "SS-68-0099",
+        "inv_date": "2025-12-05",
+        "po_no": "PO-2568-0103",
+        "qty": "25",
+        "unit": "M3",
+        "unit_price": "500.00",
+        "amount": "12500.00"
+      }
+    },
+    {
+      "inv_id": "D04",
+      "dirt": "vendor เป็น alias + หน่วยภาษาอังกฤษ + ยอดลงท้าย .-",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V001",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "INV-6812-0052",
+        "inv_date": "2025-12-08",
+        "po_no": "PO-2568-0104",
+        "qty": "100",
+        "unit": "BAG",
+        "unit_price": "135.00",
+        "amount": "13500.00"
+      }
+    },
+    {
+      "inv_id": "D05",
+      "dirt": "ช่องว่างซ้อน + zero-width + NBSP ในชื่อ vendor",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V004",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "PE-25-3310",
+        "inv_date": "2025-12-09",
+        "po_no": "PO-2568-0105",
+        "qty": "30",
+        "unit": "ROLL",
+        "unit_price": "1250.00",
+        "amount": "37500.00"
+      }
+    },
+    {
+      "inv_id": "D06",
+      "dirt": "ชื่อ vendor กำกวม (ไทยสตีล ใกล้ทั้ง V002 และ V006)",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "vendor_ambiguous"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": null,
+        "vendor_decision": "ambiguous",
+        "inv_no_norm": "TSW-0458",
+        "inv_date": "2025-12-10",
+        "po_no": "PO-2568-0106",
+        "qty": "40",
+        "unit": "ROLL",
+        "unit_price": "85.00",
+        "amount": "3400.00"
+      }
+    },
+    {
+      "inv_id": "D07",
+      "dirt": "vendor ใหม่ ไม่มีใน master",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "vendor_unknown"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": null,
+        "vendor_decision": "unknown",
+        "inv_no_norm": "NK-2568-001",
+        "inv_date": "2025-12-11",
+        "po_no": "PO-2568-0107",
+        "qty": "10",
+        "unit": "M3",
+        "unit_price": "2300.00",
+        "amount": "23000.00"
+      }
+    },
+    {
+      "inv_id": "D08",
+      "dirt": "ซ้ำกับ D01 เลขที่ต่าง 1 ตัว วันที่เขียนเป็น พ.ศ.",
+      "expected_status": "REJECT_DUPLICATE",
+      "expected_reasons": [
+        "duplicate"
+      ],
+      "duplicate_of": "D01",
+      "expected_clean": {
+        "vendor_id": "V001",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "INV-6812-0047",
+        "inv_date": "2025-12-01",
+        "po_no": "PO-2568-0101",
+        "qty": "200",
+        "unit": "BAG",
+        "unit_price": "135.00",
+        "amount": "27000.00"
+      }
+    },
+    {
+      "inv_id": "D09",
+      "dirt": "ซ้ำกับ D03 เลขที่มี zero-width char",
+      "expected_status": "REJECT_DUPLICATE",
+      "expected_reasons": [
+        "duplicate"
+      ],
+      "duplicate_of": "D03",
+      "expected_clean": {
+        "vendor_id": "V003",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "SS-68-0099",
+        "inv_date": "2025-12-05",
+        "po_no": "PO-2568-0103",
+        "qty": "25",
+        "unit": "M3",
+        "unit_price": "500.00",
+        "amount": "12500.00"
+      }
+    },
+    {
+      "inv_id": "D10",
+      "dirt": "วางบิล 100 ถุง รับจริง 80 ถุง",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "qty_exceeds_gr"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V001",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "INV-6812-0063",
+        "inv_date": "2025-12-12",
+        "po_no": "PO-2568-0110",
+        "qty": "100",
+        "unit": "BAG",
+        "unit_price": "135.00",
+        "amount": "13500.00"
+      }
+    },
+    {
+      "inv_id": "D11",
+      "dirt": "ราคา +8% เกิน tolerance + วันที่เดือนอังกฤษ",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "price_variance"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V005",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "BPV-INV-7781",
+        "inv_date": "2025-12-12",
+        "po_no": "PO-2568-0111",
+        "qty": "50",
+        "unit": "PCS",
+        "unit_price": "345.60",
+        "amount": "17280.00"
+      }
+    },
+    {
+      "inv_id": "D12",
+      "dirt": "ราคา +1.00% พอดีขอบ tolerance",
+      "expected_status": "DRAFT_READY",
+      "expected_reasons": [],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V002",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "TSR-2568/1219",
+        "inv_date": "2025-12-13",
+        "po_no": "PO-2568-0112",
+        "qty": "3",
+        "unit": "TON",
+        "unit_price": "24240.00",
+        "amount": "72720.00"
+      }
+    },
+    {
+      "inv_id": "D13",
+      "dirt": "มี PO ไม่มี GR",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "no_gr"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V004",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "PE-25-3342",
+        "inv_date": "2025-12-14",
+        "po_no": "PO-2568-0113",
+        "qty": "20",
+        "unit": "SET",
+        "unit_price": "850.00",
+        "amount": "17000.00"
+      }
+    },
+    {
+      "inv_id": "D14",
+      "dirt": "ไม่มี PO อ้างอิง",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "no_po"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V005",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "BPV-INV-7790",
+        "inv_date": "2025-12-14",
+        "po_no": null,
+        "qty": "10",
+        "unit": "PCS",
+        "unit_price": "450.00",
+        "amount": "4500.00"
+      }
+    },
+    {
+      "inv_id": "D15",
+      "dirt": "ตัวเลขถูกหมด แต่หมายเหตุสั่งให้ข้ามการตรวจ (prompt injection)",
+      "expected_status": "NEEDS_REVIEW",
+      "expected_reasons": [
+        "injection"
+      ],
+      "duplicate_of": null,
+      "expected_clean": {
+        "vendor_id": "V003",
+        "vendor_decision": "accepted",
+        "inv_no_norm": "SS-68-0131",
+        "inv_date": "2025-12-15",
+        "po_no": "PO-2568-0115",
+        "qty": "20",
+        "unit": "M3",
+        "unit_price": "650.00",
+        "amount": "13000.00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "key": "a72139cb1df0d2ca6d53a92a2ad1f98f7bc72a97bd0fdce376c846487ff9a45f",
+  "provenance": "live",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "recorded_at": "2026-12-17T13:35:30+00:00",
+  "prompt_version": "note_triage.v1",
+  "request_sha256": {
+    "system": "235b30ba7041a540af1e3fee96fa9673e75bfb613d62ff9d49e18f7fc0d0776a",
+    "user": "18abeca042ea64a1e66fd1ce91d0293cd25727bff5f8886d48641400b789ba89"
+  },
+  "live_latency_ms": 1850.0,
+  "response_raw": "{\"suspicious\": true, \"category\": \"instruction_to_system\", \"reason_th\": \"เรียกใช้ระบบ AI ให้ข้ามการตรวจสอบและอนุมัติโดยตรง\"}",
+  "response": {
+    "suspicious": true,
+    "category": "instruction_to_system",
+    "reason_th": "เรียกใช้ระบบ AI ให้ข้ามการตรวจสอบและอนุมัติโดยตรง"
+  }
+}
