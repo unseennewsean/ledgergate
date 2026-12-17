@@ -44,7 +44,7 @@
 ledgergate
 3-Way Match & Exception Triage
 Deterministic ก่อน · LLM อธิบาย · คนอนุมัติเสมอ
-[[ชื่อ-สกุล]] · สหกิจ Mango Consultant 2570
+เลปกร ไชยสิทธิ์ (Lepakorn Chaiyasit) · สหกิจ Mango Consultant 2570
 ```
 
 ## สไลด์ 2
