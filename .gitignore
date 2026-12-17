@@ -9,3 +9,4 @@ data/ledgergate.db
 data/ledgergate.db-*
 .ruff_cache/
 .claude/
+.agents/
